@@ -196,26 +196,30 @@
       .light-text .t2 { font-size: 13px; color: var(--ink-soft); margin-top: 2px; white-space: nowrap; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
       .open-app {
         flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         appearance: none; border: 0; cursor: pointer;
         background: linear-gradient(180deg, #dfae4e 0%, #c08a24 100%);
         color: #fff8ea;
+        text-decoration: none;
         font-family: "Cormorant Garamond", serif;
         font-size: 17.5px; font-weight: 700; letter-spacing: 0.02em;
+        line-height: normal;
+        text-align: center;
         padding: 9px 15px;
         border-radius: 999px;
         box-shadow: 0 5px 14px rgba(168, 116, 28, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
         white-space: nowrap;
       }
-      .open-app:active { transform: translateY(1px); }
-      .app-note {
-        display: none;
-        margin: 10px 14px 0;
-        text-align: center;
-        font-size: 14.5px;
-        color: var(--ink-soft);
-        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      .open-app:link,
+      .open-app:visited,
+      .open-app:hover,
+      .open-app:focus {
+        color: #fff8ea;
+        text-decoration: none;
       }
-      .app-note.show { display: block; }
+      .open-app:active { transform: translateY(1px); color: #fff8ea; text-decoration: none; }
 
       /* English mode: longer subtitles get a touch more room */
       html[data-lang="en"] .light-text .t2 { font-size: 11.5px; letter-spacing: 0; }
@@ -362,7 +366,7 @@
             <div class="t1">A Little Light</div>
             <div class="t2" data-zh="Coal · 每日陪伴 App" data-en="Coal · Daily Companion App">Coal · 每日陪伴 App</div>
           </div>
-          <button class="open-app" id="openApp" type="button" aria-expanded="false">Open App <span aria-hidden="true">↗</span></button>
+          <a class="open-app" id="openApp" href="https://willacoal.github.io/app/" target="_blank" rel="noopener">Open App<span aria-hidden="true">&nbsp;↗</span></a>
           <svg class="sprig" width="22" height="27" viewBox="0 0 34 38" style="transform:scaleX(-1)" aria-hidden="true"><use href="#sprig"/></svg>
         </section>
         <div class="coal-dots" role="group" aria-label="选择 Coal 的围巾颜色">
@@ -372,7 +376,6 @@
           <button type="button" class="cdot" data-i="3" style="--c:#e0b84f" aria-label="黄围巾 Coal · yellow" aria-pressed="false"></button>
           <button type="button" class="cdot" data-i="4" style="--c:#a58ac6" aria-label="紫围巾 Coal · purple" aria-pressed="false"></button>
         </div>
-        <p class="app-note" id="appNote" data-zh="A Little Light 陪伴 App 2027 年上线，Coal 每天陪你点亮一盏灯。" data-en="The A Little Light companion app arrives in 2027 — Coal lights a little lamp with you every day.">A Little Light 陪伴 App 2027 年上线，Coal 每天陪你点亮一盏灯。</p>
       </div>
 
       <!-- 2x2 grid -->
@@ -458,13 +461,6 @@
         menuBtn.addEventListener('click', function () {
           var open = menu.classList.toggle('open');
           menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-
-        var openApp = document.getElementById('openApp');
-        var appNote = document.getElementById('appNote');
-        openApp.addEventListener('click', function () {
-          var show = appNote.classList.toggle('show');
-          openApp.setAttribute('aria-expanded', show ? 'true' : 'false');
         });
 
         /* Coal switcher: tap Coal to cycle, tap a dot to jump */
