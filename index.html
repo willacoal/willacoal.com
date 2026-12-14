@@ -58,13 +58,29 @@
       .topbar {
         display: flex;
         align-items: center;
-        justify-content: flex-end;
+        justify-content: space-between;
         gap: 10px;
         padding: 8px 2px 0;
         position: relative;
         z-index: 5;
       }
       .top-actions { display: flex; align-items: center; gap: 8px; }
+      .back-link {
+        border: 1px solid rgba(168, 116, 28, 0.25);
+        background: rgba(255, 250, 240, 0.9);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 7px 13px;
+        font-size: 14.5px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        line-height: normal;
+        white-space: nowrap;
+        text-decoration: none;
+        box-shadow: 0 3px 10px rgba(122, 82, 32, 0.12);
+      }
+      .back-link .arrow { color: var(--gold-deep); }
+      .back-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       .lang-pill {
         appearance: none;
         border: 1px solid rgba(168, 116, 28, 0.25);
@@ -196,30 +212,19 @@
       .light-text .t2 { font-size: 13px; color: var(--ink-soft); margin-top: 2px; white-space: nowrap; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
       .open-app {
         flex: 0 0 auto;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
         appearance: none; border: 0; cursor: pointer;
         background: linear-gradient(180deg, #dfae4e 0%, #c08a24 100%);
         color: #fff8ea;
-        text-decoration: none;
         font-family: "Cormorant Garamond", serif;
         font-size: 17.5px; font-weight: 700; letter-spacing: 0.02em;
-        line-height: normal;
-        text-align: center;
         padding: 9px 15px;
         border-radius: 999px;
         box-shadow: 0 5px 14px rgba(168, 116, 28, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
         white-space: nowrap;
-      }
-      .open-app:link,
-      .open-app:visited,
-      .open-app:hover,
-      .open-app:focus {
-        color: #fff8ea;
         text-decoration: none;
       }
-      .open-app:active { transform: translateY(1px); color: #fff8ea; text-decoration: none; }
+      .open-app:active { transform: translateY(1px); }
+      .open-app:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
       /* English mode: longer subtitles get a touch more room */
       html[data-lang="en"] .light-text .t2 { font-size: 11.5px; letter-spacing: 0; }
@@ -337,6 +342,7 @@
     <main class="phone">
       <!-- top bar -->
       <header class="topbar">
+        <a class="back-link" href="https://willacoal.github.io/YiCreates.com/" aria-label="返回 YiCreates 首页 · Back to YiCreates home"><span class="arrow" aria-hidden="true">←</span> YiCreates</a>
         <div class="top-actions">
           <button class="lang-pill" id="langBtn" type="button" aria-pressed="false" aria-label="切换语言 / Switch language"><span id="langEn">EN</span> / <span id="langZh" class="on">中文</span></button>
           <button class="burger" id="menuBtn" type="button" aria-label="菜单" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
@@ -366,7 +372,7 @@
             <div class="t1">A Little Light</div>
             <div class="t2" data-zh="Coal · 每日陪伴 App" data-en="Coal · Daily Companion App">Coal · 每日陪伴 App</div>
           </div>
-          <a class="open-app" id="openApp" href="https://willacoal.github.io/app/" target="_blank" rel="noopener">Open App<span aria-hidden="true">&nbsp;↗</span></a>
+          <a class="open-app" id="openApp" href="https://willacoal.github.io/app/">Open App <span aria-hidden="true">↗</span></a>
           <svg class="sprig" width="22" height="27" viewBox="0 0 34 38" style="transform:scaleX(-1)" aria-hidden="true"><use href="#sprig"/></svg>
         </section>
         <div class="coal-dots" role="group" aria-label="选择 Coal 的围巾颜色">
