@@ -71,11 +71,11 @@
       /* ---------- banner + top bar ---------- */
       .banner { position: relative; }
       .banner > img { display: block; width: 100%; aspect-ratio: 21 / 10; object-fit: cover; }
-      .banner.design > img { aspect-ratio: auto; }
+      .banner.design > img { aspect-ratio: 21 / 10; object-fit: cover; object-position: 15% 50%; }
       .banner .logo-script {
-        position: absolute; right: 12px; bottom: 8px;
-        font-family: "Great Vibes", cursive; font-size: 42px; line-height: 1;
-        color: #b8860b; padding: 10px 14px;
+        position: absolute; right: 10px; bottom: 2px; z-index: 2;
+        font-family: "Great Vibes", cursive; font-size: 32px; line-height: 1;
+        color: #b8860b; padding: 8px 12px;
         background: radial-gradient(ellipse at center, rgba(255,250,238,0.85) 0%, rgba(255,250,238,0) 68%);
         text-shadow: 0 1px 0 rgba(255,250,238,0.8);
         pointer-events: none;
@@ -223,7 +223,7 @@
         .ep img { width: 88px; height: 44px; }
         .ep .cn { font-size: 15.5px; }
         .ep .en { display: block; margin-left: 0; }
-        .banner .logo-script { font-size: 34px; }
+        .banner .logo-script { font-size: 28px; }
         .motto { font-size: 16px; gap: 7px; }
       }
           /* fix 2026-12-28 round 2: baked-in top logo stays hidden behind banner (no padding-top); hidden tabs stay hidden */
@@ -263,6 +263,7 @@
             <button class="burger" id="menuBtn" type="button" aria-label="菜单" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
           </div>
         </header>
+        <div class="logo-script" aria-hidden="true">Willa &amp; Coal</div>
         <nav class="menu" id="menu" aria-label="版块导航">
           <a href="index.html">Home<small data-zh="首页" data-en="Home">首页</small></a>
           <a href="animation.html">Animation<small data-zh="动画故事" data-en="Animated Stories">动画故事</small></a>
